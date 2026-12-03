@@ -1,6 +1,6 @@
 Player (Issue #2) – Adrian
 
-Problems I ran into
+### Problems I ran into
 
 
 
