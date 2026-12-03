@@ -10,16 +10,12 @@ My files: scoreboard.py, powerup.py, tests/test_scoreboard.py, tests/test_poweru
 
 2. My requirements
 
-I split the brief into smaller "shall" statements so I could test each one.
+I split the brief into smaller "shall" statements so I could test each one
 
-- The game shall show the score in the top left corner of the screen.
-- The score shall start at 0.
-- The score shall go up by the alien's points when an alien is shot.
-- The score shall ignore negative points.
-- A power-up shall fall down the screen at the same speed each time.
-- A power-up shall disappear when it goes off the bottom of the screen.
-- When the player collects a power-up, they shall get one extra life.
-
+Score shows top left, starts at 0
+Shooting an alien adds its points (no negative points)
+Power-ups fall at a steady speed and vanish off the bottom
+Grabbing a power-up gives +1 life
 Acceptance criteria for the score going up
 
 - Given: a new scoreboard with a score of 0
