@@ -1,4 +1,4 @@
-Scoreboard and Power-ups (Issue #4)
+Scoreboard and Power-ups 
 
 Branch: scoreboard
 My files: scoreboard.py, powerup.py, tests/test_scoreboard.py, tests/test_powerups.py
@@ -26,38 +26,49 @@ Acceptance criteria for the score going up
 
 Scoreboard class (scoreboard.py)
 
-- `__init__` sets the score to 0 and makes the font.
-- `alien_shot(points)` adds the alien's points to the score. I made it take the points as an input so one method works for all three alien types (30, 20 and 10) and I don't need three different methods. If the points are 0 or negative it does nothing.
-- `draw(screen)` turns the score into text and puts it in the top left corner.
+__init__ starts score at 0 and sets up the font.
+alien_shot(points) adds points to the score. Takes points as an argument so one method covers all 3 alien types (30, 20, 10) instead of writing 3 separate ones. Ignores 0 or negative numbers.
+draw(screen) turns score into text and draws it top left.
 
 PowerUp class (powerup.py)
 
-- It is a Sprite (`pygame.sprite.Sprite`) so a Group can update and draw it for me, like the other objects in the game.
-- In `__init__` I draw the box and the green arrow once onto a picture (`self.image`). I used to redraw it every frame, which was not needed. `self.rect` is made from the picture so pygame knows where it is for collisions.
-- `update(elapsed, screen_rect)` moves the power-up down by speed x time. The speed is in pixels per second (240), so it falls at the same speed even if the frame rate changes. When it goes past the bottom of the screen it calls `self.kill()` to remove it.
-- I keep `self.y` as a decimal number because a rect only stores whole numbers, and small movements could get lost.
-- `apply(player)` adds 1 to `player.lives`, then removes the power-up so it can't be used twice.
+Sprite so a Group updates/draws it like other stuff.
+Draws box + green arrow once in __init__ onto self.image (no need every frame). self.rect handles collisions.
+update moves it down at 240 px/s x time (same speed at any fps) and calls self.kill() off the bottom.
+self.y is a float so small moves don't get lost in int rects.
+apply(player) adds 1 life and removes it so it can't be used twice.
 
 4. Development log (problems I had)
 
-- I committed straight to main by mistake, then moved my work onto my own branch.
-- My test file was empty (0 bytes) and pytest said "no tests ran". I found out with `wc -c` that VS Code had not saved it. I fixed it by saving and checking the file size.
-- I had a merge conflict: (your words: what happened and how you fixed it)
-- Some of my fixes were only on my laptop and never uploaded: (your words: what you did about it)
-- My negative-points test failed at first (the score went from 30 to 20). This showed a real bug, because shooting an alien should never take points away. I fixed `alien_shot` with `if points > 0`, and then the test passed.
-- I accidentally committed main.py, the workspace file and two empty test files. I noticed before pushing, undid the commits with `git reset` and committed again one file at a time.
+Committed to main by accident, then moved it to my branch.
+Test file was 0 bytes so pytest ran nothing. Checked with wc -c, saw VS Code hadn't saved it, saved it and checked again.
+Had a merge conflict when merging my branch in because we both touched the same lines, so I picked the code we wanted, deleted the conflict markers, and finished the merge.
+Some fixes were only on my laptop and not pushed yet, so I committed and pushed them up.
+Negative points test failed first (score went 30 to 20), which was a real bug since aliens shouldn't lose points. Added if points > 0 and it passed.
+Accidentally committed main.py, workspace file and 2 empty test files. Caught it before pushing, did git reset and recommitted one file at a time.
 
 5. Tests
 
-- Test: score starts at zero. Checks: the score starts at 0. Type: normal. Expected: score is 0. Result: Pass
-- Test: shoot one alien (30). Checks: the score goes up by the alien's points. Type: normal. Expected: score is 30. Result: Pass
-- Test: three aliens add up. Checks: the score goes up by the alien's points. Type: normal. Expected: score is 60. Result: Pass
-- Test: zero points. Checks: the score goes up by the alien's points. Type: boundary. Expected: score stays 0. Result: Pass
-- Test: negative points. Checks: the score ignores negative points. Type: failure. Expected: score stays the same. Result: Pass (after I fixed the code)
-- Test: power-up moves down. Checks: the power-up falls at the same speed. Type: normal. Expected: TO DO. Result: TO DO
-- Test: removed off the bottom. Checks: the power-up disappears off the bottom. Type: boundary. Expected: TO DO. Result: TO DO
-- Test: apply adds one life. Checks: the player gets one extra life. Type: normal. Expected: TO DO. Result: TO DO
+Starts at 0, normal, 0, pass
+1 alien (30), normal, 30, pass
+3 aliens, normal, 60, pass
+0 pts, boundary, 0, pass
+Neg pts, failure, unchanged, pass (after fix)
+Falls down, normal, TO DO
+Off bottom gone, boundary, TO DO
+Apply +1 life, normal, TO DO
 
+The failed test (only issue) :
+
+<img width="652" height="188" alt="Screenshot 2026-12-03 at 22 09 41" src="https://github.com/user-attachments/assets/4df15d4a-dcf8-4f05-b7ba-4253601eae7b" />
+
+<img width="1219" height="66" alt="Screenshot 2026-12-03 at 22 08 03" src="https://github.com/user-attachments/assets/f307bdd8-992a-4f6f-9a33-bde899ab0e2c" />
+
+First pic is the fix: wrapping self.score += points in if points > 0: so negative or zero points can't drop the score
+
+Second pic is the test failing (assert 20 == 30) because the test was written expecting 30 (like starting at 30 and adding -10 should stay 30, not go down to 20), just change the test to expect 30 instead of 20 and run pytest again.
+
+Then the refined tests following up:
 
 
 <img width="1219" height="201" alt="Screenshot 2026-12-03 at 22 10 30" src="https://github.com/user-attachments/assets/c7bfed09-fb93-4340-a35c-9e51ba0ab209" />
@@ -72,9 +83,9 @@ PowerUp class (powerup.py)
 
 6. How my part fits with the team's code
 
-- When an alien is shot, the game calls `scoreboard.alien_shot(invader.points)`. The alien class (Konstantin) already has `.points`.
-- When the player touches a power-up, `pygame.sprite.spritecollide(player, powerups, True)` finds it, then `apply(player)` gives the player a life. This needs Adrian's Player class to have a `lives` number.
+When an alien gets shot, we just call scoreboard.alien_shot(invader.points) since Konstantin's alien class already has .points.
 
+When you hit a power-up, pygame.sprite.spritecollide(player, powerups, True) catches it and apply(player) adds a life, just needs Adrian's Player class to have .lives.
 
 7. Use of Ai 
 I used Claude to help with git, pytest and drafting the tests and Wiki. I typed the code, ran the tests and made the commits myself.
