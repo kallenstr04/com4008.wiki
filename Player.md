@@ -1,5 +1,52 @@
 Player (Issue #2) – Adrian
 
+**Branch:** `player` · **Issue:** #2 · **Files:** `player.py`, `player_demo.py`, `tests/test_player.py`
+
+**Brief requirement:** "The defender (player) should be able to shoot multiple bullets continuously. Implement collision detection so that invaders are destroyed when successfully shot by the player, and that the player loses a life and respawns (until run out of lives) when shot by an invader."
+
+## Requirements
+
+| ID | Requirement | Status |
+|---|---|---|
+| FR-P1 | The player shall move left and right while the Left/Right arrow or A/D key is held. | Done |
+| FR-P2 | The player shall not move past the left or right edge of the screen. | Done |
+| FR-P3 | Pressing Space shall fire a bullet upwards from the ship's nose. | Done |
+| FR-P4 | More than one player bullet shall be able to exist on screen at the same time. | Done |
+| FR-P5 | The player shall not be able to fire again until 400 ms after the last shot. | Done |
+| FR-P6 | A bullet shall be removed when it leaves the screen. | Done |
+| FR-P7 | A player bullet that hits an invader shall remove both the bullet and the invader. | Planned |
+| FR-P8 | The player shall start with 3 lives. | Planned |
+| FR-P9 | When hit by an alien bullet, the player shall lose 1 life and respawn in the centre. | Planned |
+| FR-P10 | After respawning, the player shall be invincible for 2 seconds and flash. | Planned |
+| FR-P11 | When lives reach 0, the game shall show a GAME OVER message. | Planned |
+| FR-P12 | Pressing R on the game over screen shall restart the game with 3 lives. | Planned |
+| NFR-P1 | Player and bullet speeds shall be in pixels per second, so the speed is the same on any computer. | Done |
+| NFR-P2 | The player code shall be importable by tests without opening a game window. | Done |
+
+## Design
+
+**Classes and functions (in `player.py`):**
+
+| Part | What it stores | What it does |
+|---|---|---|
+| `Bullet(pygame.sprite.Sprite)` | `image`, `rect`, `speed` | `update(elapsed, screen_rect)` moves it and calls `kill()` when it leaves the screen |
+| `make_ship_image()` | – | draws my arrow ship once onto a see-through Surface |
+| `Player(pygame.sprite.Sprite)` | `image`, `rect`, `speed`, `shot_delay`, `last_shot_time` | `move(direction, elapsed, screen_rect)`, `can_shoot(now)`, `shoot(now)` |
+
+**Design decisions:**
+- Bullet and Player are sprites so they work with pygame's Groups and collision functions. That means groupcollifde and spritecollide can detect hits, and Kallens barrier code can call .kill()
+- The ship image is passed into Player so that my tests can use a blank picture instead of my real arrow ship 
+- move() takes a direction (-1 for left and 0 for still 1 for right, instead of checking the keyboard istelf, so my tests can move the player without pressing any keys
+- The shot delay is at 400ms because before the player could spam Space and it would shoot as many bullets as they would like.
+- Speeds use elapsed which is the time since the last frame, so they are in pixels per second and this  makes the game run at the same speed on any computer and matches how my colleague Kon's aliens move, 
+
+**How it joins with the team (in `main.py`):**
+    hits = pygame.sprite.groupcollide(invaders, player_bullets, True, True)
+    if pygame.sprite.spritecollide(player, alien_bullets, True): ...
+    check_barrier_hits(player_bullets, obstacles)
+
+[📸 paste your bullet-stream screenshot here]
+
 ### Problems I ran into
 
 
@@ -23,3 +70,5 @@ This is because in the line of code where it moves the bullet I have put '+-' in
 To fix it, i updated to code with the correct '+='
 
 What i have learned is that some mistakes dont cause an error so i actually have to test the game in order to see whats wrong 
+
+
