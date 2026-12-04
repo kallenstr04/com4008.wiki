@@ -40,12 +40,15 @@ Player (Issue #2) – Adrian
 - The shot delay is at 400ms because before the player could spam Space and it would shoot as many bullets as they would like.
 - Speeds use elapsed which is the time since the last frame, so they are in pixels per second and this  makes the game run at the same speed on any computer and matches how my colleague Kon's aliens move, 
 
-**How it joins with the team (in `main.py`):**
-    hits = pygame.sprite.groupcollide(invaders, player_bullets, True, True)
-    if pygame.sprite.spritecollide(player, alien_bullets, True): ...
-    check_barrier_hits(player_bullets, obstacles)
+**How it joins with the team (in main.py):**
+```python
+hits = pygame.sprite.groupcollide(invaders, player_bullets, True, True)
+if pygame.sprite.spritecollide(player, alien_bullets, True):
+    ```
+check_barrier_hits(player_bullets, obstacles)
+```
+<img width="800" height="628" alt="image" src="https://github.com/user-attachments/assets/b3d742c3-39b7-4bca-bba8-08d528966e5c" />
 
-[📸 paste your bullet-stream screenshot here]
 
 ### Problems I ran into
 
