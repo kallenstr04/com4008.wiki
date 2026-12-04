@@ -20,7 +20,7 @@ The block class just creates a single yellow brick to be integrated into the gri
 
 Linking back to one of my inital issues, using a png of a sprite would not make sense for chipping to work thats why i pieced multple tiny blocks together, for accuracy.
 
-<img width="1108" height="388" alt="Screenshot 2026-12-04 060322" src="https://github.com/user-attachments/assets/cc8f0daf-40e5-472b-baee-12f1727d0271" />
+<img width="400" height="400" alt="Screenshot 2026-12-04 060322" src="https://github.com/user-attachments/assets/cc8f0daf-40e5-472b-baee-12f1727d0271" />
 
 
 
