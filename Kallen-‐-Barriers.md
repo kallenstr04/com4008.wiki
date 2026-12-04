@@ -30,7 +30,7 @@ Development Log and testing - My main problems:
 
 The main issue I faced was that some of my code did not work in conjunction with my team, so when ran with the other code it either failed to run or did not run correctly.
 For my testing, i used an automated unit test with pytest and created a FakeBullet variable so the barrier logic could be tested without having to use other parts of the games assets using this script.
-<img width="1338" height="1446" alt="Screenshot 2026-12-04 155629" src="https://github.com/user-attachments/assets/74031c9c-4da2-48ef-b974-328518b0bf5b" />
+<img width="400" height="400" alt="Screenshot 2026-12-04 155629" src="https://github.com/user-attachments/assets/74031c9c-4da2-48ef-b974-328518b0bf5b" />
 
 
 It tested it and it passed but an issue i had was it didnt bring up an actual UI to play test it myself so I had to add a section of code to allow me to do that
