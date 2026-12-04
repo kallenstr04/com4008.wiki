@@ -113,3 +113,24 @@ What i have learned is that some mistakes dont cause an error so i actually have
 
 
 
+### 5. Shooting a target crashed the game 
+
+**What happened:** When my bullet hit one of the grey test targets, the game crashed with `NameError: name 'invader' is not defined`.
+
+<img width="921" height="272" alt="image" src="https://github.com/user-attachments/assets/58093449-5bbe-4ea9-ba2c-17730928446b" />
+
+
+**Cause:** In the loop that adds up the points I wrote `for invaders in hits:` instead of `for invader in hits:`. This did two bad things:
+- one of them being, the loop variable `invaders` replaced my whole group of targets with just the one target that was hit
+- the next line used `invader.points`, but no variable called `invader` existed, so Python crashed
+
+**Fix:** I changed the loop to `for invader in hits:`, so `invaders` stays as the group and `invader` is the one target being counted.
+its a very sneaky mistake
+
+<img width="244" height="48" alt="image" src="https://github.com/user-attachments/assets/832ccbd1-8f25-40ca-a3a7-562d81d63f7b" />
+
+
+**What I learned:** Use a plural name for a group (`invaders`, `hits`) and a singular name for one item in a loop (`for invader in hits:`). One letter can change which variable you are using.
+
+
+
