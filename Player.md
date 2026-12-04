@@ -92,3 +92,24 @@ What i have learned is that some mistakes dont cause an error so i actually have
 **What I learned:** A game starting without errors doesn't mean every line is correct. I need to test every feature, including restarting, and not just check that the game opens.
 
 
+
+
+
+### 4. GAME OVER message never appeared
+
+**What happened:** When I lost all 3 lives the game froze, but the "GAME OVER " message did not show on the screen. But there was no error.
+
+<img width="1131" height="325" alt="image" src="https://github.com/user-attachments/assets/3db3572c-a2e6-4eaf-be43-2156702f05eb" />
+
+
+**Cause:** I put the code that draws the message after `pygame.display.flip()`. Each frame goes in this order: fill the screen black, draw everything, then `flip()` shows the finished frame. My message was drawn after the frame had already been shown, and at the start of the next frame  painted over it before the next `flip()`. So it was drawn every frame but always wiped before anyone could see it.
+
+**Fix:** I moved the three lines above `pygame.display.flip()`, so the message is drawn as part of the frame before it is shown.
+
+<img width="800" height="628" alt="image" src="https://github.com/user-attachments/assets/22e0416f-4f53-46d3-b3bf-55c54863b7d0" />
+
+
+**What I learned:** The order of the game loop matters: Anything drawn after `flip()` is never seen.
+
+
+
