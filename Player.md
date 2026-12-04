@@ -134,3 +134,33 @@ its a very sneaky mistake
 
 
 
+### 6. A test failed because the test itself was wrong (bracket in the wrong place)
+
+**What happened:** When I ran `python -m pytest -v` for the first time, 3 tests passed but `test_bullet_kept_when_one_pixel_on_screen` failed with `TypeError: object of type 'bool' has no len()`.
+
+<img width="1262" height="626" alt="image" src="https://github.com/user-attachments/assets/3e912c88-82ea-4032-a2db-d9bcf142d957" />
+
+
+**Cause:** In the test I wrote `assert len(group == 1)` instead of `assert len(group) == 1`. Python works out the brackets first, so `group == 1` became `False`, and then `len(False)` is impossible, which caused the TypeError. The game code was fine – the mistake was in my test.
+
+**Fix:** I moved the bracket: `assert len(group) == 1`. This counts the sprites in the group first and then checks the count is 1.
+
+<img width="1389" height="390" alt="image" src="https://github.com/user-attachments/assets/946c2daf-c704-420f-8e6f-1cf6453352c3" />
+
+
+**What I learned:** When a test fails, the problem is not always in the game code, the test can be wrong too . I have to read the error to find where the real mistake is.
+
+
+
+
+## Testing
+Tests are in `tests/test_player.py` and run with `python -m pytest -v`.
+
+| ID | Test | Requirement | Type | Expected | Result |
+|---|---|---|---|---|---|
+| T1 | Bullet moves up 40 px in 0.1 s | FR-P3 | Normal | bottom 300 → 260 | Pass |
+| T2 | Enemy bullet moves down 30 px in 0.1 s | FR-P3 | Normal | bottom 100 → 130 | Pass |
+| T3 | Bullet touching the top edge is removed | FR-P6 | Boundary | group empty | Pass |
+| T4 | Bullet 1 pixel on screen is kept | FR-P6 | Boundary | group still has 1 | Pass |
+
+<img width="1389" height="390" alt="image" src="https://github.com/user-attachments/assets/b6ea3add-1c42-4c9d-a1ef-37049d9193b9" />
