@@ -14,12 +14,12 @@ Player (Issue #2) – Adrian
 | FR-P4 | More than one player bullet shall be able to exist on screen at the same time. | Done |
 | FR-P5 | The player shall not be able to fire again until 400 ms after the last shot. | Done |
 | FR-P6 | A bullet shall be removed when it leaves the screen. | Done |
-| FR-P7 | A player bullet that hits an invader shall remove both the bullet and the invader. | Planned |
+| FR-P7 | A player bullet that hits an invader shall remove both the bullet and the invader. | Done |
 | FR-P8 | The player shall start with 3 lives. | Planned |
 | FR-P9 | When hit by an alien bullet, the player shall lose 1 life and respawn in the centre. | Planned |
 | FR-P10 | After respawning, the player shall be invincible for 2 seconds and flash. | Planned |
-| FR-P11 | When lives reach 0, the game shall show a GAME OVER message. | Planned |
-| FR-P12 | Pressing R on the game over screen shall restart the game with 3 lives. | Planned |
+| FR-P11 | When lives reach 0, the game shall show a GAME OVER message. | Done|
+| FR-P12 | Pressing R on the game over screen shall restart the game with 3 lives. | Done |
 | NFR-P1 | Player and bullet speeds shall be in pixels per second, so the speed is the same on any computer. | Done |
 | NFR-P2 | The player code shall be importable by tests without opening a game window. | Done |
 
