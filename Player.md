@@ -75,3 +75,20 @@ To fix it, i updated to code with the correct '+='
 What i have learned is that some mistakes dont cause an error so i actually have to test the game in order to see whats wrong 
 
 
+### 3. Typo that only crashes when you press R (`emtpy` instead of `empty`)
+
+**What happened:** On line 36 of `player_demo.py` I typed `alien_bullets.emtpy()` instead of `alien_bullets.empty()`.
+
+<img width="217" height="52" alt="image" src="https://github.com/user-attachments/assets/8eac9df7-82a0-47f7-9229-bdc27a8828f7" />
+
+
+**Cause:** This line only runs when the game is over and the player presses R. Thing is, the game would start and play normally, and only crash with `AttributeError: 'Group' object has no attribute 'emtpy'` I tried to restart. Python only finds this kind of mistake when it actually runs that line.
+
+**Fix:** I changed it to the correct `alien_bullets.empty()`, and then this removes all the alien bullets when the game restarts.
+
+<img width="536" height="65" alt="image" src="https://github.com/user-attachments/assets/9274807c-da8c-4348-92a0-327d305f54fc" />
+
+
+**What I learned:** A game starting without errors doesn't mean every line is correct. I need to test every feature, including restarting, and not just check that the game opens.
+
+
