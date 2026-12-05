@@ -183,6 +183,12 @@ Tests are in `tests/test_player.py` and run with `python -m pytest -v`.
 | T8 | Player at left edge cannot go further left | FR-P2 | Boundary | left stays 0 | Pass |
 | T9 | Player at right edge cannot go further right | FR-P2 | Boundary | right stays 800 | Pass |
 | T10 | Player moves back straight away after pushing into the edge | FR-P2 | State | x = 30 after one step right | Pass |
+| T11 | First shot is allowed straight away | FR-P5 | Normal | shoot(0) gives a bullet | Pass |
+| T12 | Bullet starts at the ship's nose | FR-P3 | Normal | bullet midbottom = ship midtop | Pass |
+| T13 | Second shot 100 ms later gives no bullet | FR-P5 | Failure | shoot(100) gives None | Pass |
+| T14 | Shot 399 ms after the last one | FR-P5 | Boundary | can_shoot = False | Pass |
+| T15 | Shot exactly 400 ms after the last one | FR-P5 | Boundary | can_shoot = True | Pass |
+| T16 | Shot 1000 ms after the last one | FR-P5 | Normal | can_shoot = True | Pass |
 
 <img width="1389" height="390" alt="image" src="https://github.com/user-attachments/assets/b6ea3add-1c42-4c9d-a1ef-37049d9193b9" />
 <img width="1384" height="444" alt="image" src="https://github.com/user-attachments/assets/483c3a6c-98f1-450c-842e-8696044b964e" />
