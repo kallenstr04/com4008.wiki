@@ -10,18 +10,18 @@ My files: scoreboard.py, powerup.py, tests/test_scoreboard.py, tests/test_poweru
 
 2. My requirements
 
-I split the brief into smaller "shall" statements so I could test each one
-
-- Score shows top left, starts at 0
-- Shooting an alien adds its points (no negative points)
-- Power-ups fall at a steady speed and vanish off the bottom
-- Grabbing a power-up gives +1 life
-- Acceptance criteria for the score going up
-
-- Given: a new scoreboard with a score of 0
-- When: a 30-point alien is shot
-- Then: the score is 30
-
+ID	Requirement	Status
+FR-S1	The score shall start at 0.	Done
+FR-S2	When an alien is shot, its points shall be added to the score.	Done
+FR-S3	Points that are 0 or negative shall be ignored, so the score can't go down by mistake.	Done
+FR-S4	The score shall be shown in white text (size 15) in the top left corner of the screen.	Done
+FR-U1	A power-up shall appear at the top of the screen at a random spot and fall downwards.	Done
+FR-U2	A power-up shall always appear fully on the screen, never cut off at the left or right edge.	Done
+FR-U3	A power-up shall be removed when it falls past the bottom of the screen.	Done
+FR-U4	When the player catches a power-up, the player shall gain 1 extra life.	Done
+FR-U5	A power-up shall be removed once it is caught, so it can't be collected twice.	Done
+NFR-U1	The power-up speed shall be in pixels per second (240), so it falls at the same speed on any computer.	Done
+NFR-U2	The scoreboard and power-up code shall be importable by tests without opening a game window.	Done
 
 
 DESIGN
