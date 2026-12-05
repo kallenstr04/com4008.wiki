@@ -200,3 +200,14 @@ Tests are in `tests/test_player.py` and run with `python -m pytest -v`.
 <img width="1271" height="599" alt="image" src="https://github.com/user-attachments/assets/3de9fd9b-c893-4c6b-990e-2e72055b88d2" />
 
 
+
+## Use of AI
+I used Claude (an AI assistant) as a tutor while building my part. It:
+- read the module content and brief with me and summarised what the player requirement needed
+- explained concepts step by step (Sprites and Groups, elapsed time, `clamp_ip`, `groupcollide`/`spritecollide`, pytest fixtures and parametrize)
+- suggested the code structure and example code for each step, which I typed in myself, ran and tested
+- checked my files and pointed out typos and bugs (for example `+-` instead of `+=`, two methods both called `can_shoot`, the GAME OVER text drawn after `flip()`), which I then fixed myself
+- drafted the requirements table, the test cases and the structure of this Wiki page, which I checked and edited
+
+I made all the commits myself, one step at a time, and I can explain every line of my code. The problems in the "Problems I ran into" section are real mistakes I made and fixed.
+
