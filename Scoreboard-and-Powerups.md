@@ -85,16 +85,30 @@ Accidentally committed main.py, workspace file and 2 empty test files. Caught it
 
 5. Tests
 
-Starts at 0, normal, 0, pass
-1 alien (30), normal, 30, pass
-3 aliens, normal, 60, pass
-0 pts, boundary, 0, pass
-Neg pts, failure, unchanged, pass (after fix)
-Falls down, normal, TO DO
-Off bottom gone, boundary, TO DO
-Apply +1 life, normal, TO DO
 
-The failed test (only issue) :
+ ID | Test | Requirement | Type | Expected | Result
+ -- | -- | -- | -- | -- | --
+ T1 | New scoreboard starts at 0 | FR-S1 | Normal | score = 0 | Pass
+ T2 | Shooting an alien worth 10 points | FR-S2 | Normal | score 0 → 10 | Pass
+ T3 | Shooting two aliens (10 then 20 points) | FR-S2 | State | score = 30 | Pass
+ T4 | Shooting an alien worth 1 point (smallest allowed) | FR-S3 | Boundary | score = 1 | Pass
+ T5 | Shooting an alien worth 0 points | FR-S3 | Boundary | score stays 10 | Pass
+ T6 | Shooting an alien worth -5 points | FR-S3 | Failure | score stays 10 | Pass
+ T7 | Score is drawn in the top left corner | FR-S4 | Normal | pixels near (10, 10) are not black | Pass
+ T8 | Scoreboard works with only pygame.font.init() | NFR-U2 | Normal | no game window needed | Pass
+ T9 | New power-up starts at the top of the screen | FR-U1 | Normal | rect.top = 0 | Pass
+T10 | Power-up falls 24 px in 0.1 s | FR-U1 | Normal | rect.y 0 → 24 | Pass
+T11 | 200 power-ups are created | FR-U2 | Normal | every one has left ≥ 0 and right ≤ 800 | Pass
+T12 | Random x forced to the smallest value (0) | FR-U2 | Boundary | rect.left = 0 | Pass
+T13 | Random x forced to the largest value (778) | FR-U2 | Boundary | rect.right = 800 | Pass
+T14 | Power-up with its top exactly at 600 | FR-U3 | Boundary | group still has 1 | Pass
+T15 | Power-up with its top at 601 | FR-U3 | Boundary | group empty | Pass
+T16 | Player with 3 lives catches a power-up | FR-U4 | Normal | lives 3 → 4 | Pass
+T17 | Power-up is caught, then the player tries to catch it again | FR-U5 | Failure | group empty, alive() = False, lives stay 4 | Pass
+T18 | Two updates of 0.05 s compared with one of 0.1 s | NFR-U1 | Normal | rect.y = 24 both ways | Pass
+T19 | Import powerup.py in a test | NFR-U2 | Normal | no game window opens | Pass
+
+
 
 <img width="652" height="188" alt="Screenshot 2026-12-03 at 22 09 41" src="https://github.com/user-attachments/assets/4df15d4a-dcf8-4f05-b7ba-4253601eae7b" />
 
