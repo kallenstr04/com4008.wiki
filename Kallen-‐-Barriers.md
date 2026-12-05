@@ -1,36 +1,162 @@
-I worked on the barriers.
+# Kallen - Barriers
 
-My branch included the files: Barriers.py, test_barriers.py 
+**Branch:** *[your branch name]*
+**Issue:** *[issue number / link]*
+**Files:** `Barriers.py`, `main.py`, `tests/test_barriers.py`
 
-In the brief, I was asked to create barriers that protects the player from gunfire from aliens. My task was relatively straight forward, however I used some youtube tutorials, along with my own knowledge of classes and assigning variables, with additional help with AI 
+## Brief
 
-Initial Problems:
+**Module:** COM4008 Programming Concepts – CW1 Project
+**Codebase:** Space Invaders (Python / Pygame)
 
-when i first started coding, i created the sprite using 1s and zeros in a list and added code to colour the blocks they were occupying to be yellow, this proved to be quite messy in my code but upon trying to import a png of a sprite, it didn't work as intended and did not break bit by bit as intended either, so i resorted to keeping the sprites as a grid format in the code.
+My chosen requirement:
 
-<img width="400" height="400" alt="Screenshot 2026-12-04 055131" src="https://github.com/user-attachments/assets/3fd54654-997d-49d6-8160-aded6b4a7d0e" />
-
-About my code:
-
-This section sets up the basic values that the barriers are built from.
-The first part gives the barriers shared settings which is the screen size and the size of a single brick.
-It keeps them in one place so the window, the brick size and their spacing all use the same numbers so even i changed one of them they would still stay in line.
-
-The block class just creates a single yellow brick to be integrated into the grid (and knows where it is on screen) as its basically a pygame sprite which can be drawn and checked for collisions etc.
-
-Linking back to one of my initial issues, using a png of a sprite would not make sense for chipping to work thats why i pieced multiple tiny blocks together, for accuracy.
-
-<img width="400" height="250" alt="Screenshot 2026-12-04 060322" src="https://github.com/user-attachments/assets/cc8f0daf-40e5-472b-baee-12f1727d0271" />
----------------------------------------------------------------------------------------------------------
-
-This section of code is meant to make the barriers chip when shot. It basically takes a group of lasers and the list of barriers and checks each laser against each barrier to see if its touching any part of the barrier.
-<img width="400" height="400" alt="Screenshot 2026-12-04 151704" src="https://github.com/user-attachments/assets/9663a618-6d5e-412a-86e4-2a3d74be9fae" />
-
-Development Log and testing - My main problems:
-
-The main issue I faced was that some of my code did not work in conjunction with my team, so when ran with the other code it either failed to run or did not run correctly.
-For my testing, i used an automated unit test with pytest and created a FakeBullet variable so the barrier logic could be tested without having to use other parts of the games assets using this script.
-<img width="400" height="400" alt="Screenshot 2026-12-04 155629" src="https://github.com/user-attachments/assets/74031c9c-4da2-48ef-b974-328518b0bf5b" />
+> "Requirement: The four green barriers should diminish every time they are shot by both the invaders and the defender/player."
 
 
-It tested it and it passed but an issue i had was it didnt bring up an actual UI to play test it myself so I had to add a section of code to allow me to do that
+## Requirements
+
+| ID | Requirement | Status |
+| --- | --- | --- |
+| FR-B1 | *[The game shall …]* | |
+| FR-B2 | *[...]* | |
+| FR-B3 | *[...]* | |
+| FR-B4 | *[...]* | |
+| FR-B5 | *[...]* | |
+| FR-B6 | *[...]* | |
+| NFR-B1 | *[...]* | |
+| NFR-B2 | *[...]* | |
+
+## Design
+
+| Part | What it stores | What it does |
+| --- | --- | --- |
+| `Block` | | |
+| `Obstacle` | | |
+| `check_barrier_hits()` | | |
+| Barrier placement (`main.py`) | | |
+| `Laser` (manual test only, `main.py`) | | |
+
+**Design decisions:**
+- *[Why each barrier is made of many small bricks instead of one image]*
+- *[Why BLOCK_SIZE is one named constant]*
+- *[Why barrier positions are calculated instead of typed in]*
+- *[Why check_barrier_hits takes the lasers as an input]*
+- *[Why Barriers.py holds no window or game loop]*
+
+**How it joins with the team**
+
+```python
+check_barrier_hits(player_bullets, obstacles)  
+check_barrier_hits(alien_bullets, obstacles)
+```
+
+*[Screenshot: the 4 barriers in the game window.]*
+
+## Problems I ran into
+
+### 1. Hard-coded 3 for block size and spacing
+![Original vs fixed](images/01-block-size.png)
+
+**What happened:**
+**Cause:**
+**Fix:**
+**What I learned:**
+
+### 2. Only one barrier, placed near the top-left
+![Original vs fixed](images/02-single-barrier.png)
+
+**What happened:**
+**Cause:**
+**Fix:**
+**What I learned:**
+
+### 3. `screen_height` is not defined
+![Error vs fixed](images/03-name-error.png)
+
+**What happened:**
+**Cause:**
+**Fix:**
+**What I learned:**
+
+### 4. TypeError: adding a number to a list (`gap + []`)
+<img width="1770" height="213" alt="04-type-error" src="https://github.com/user-attachments/assets/0ca42c4a-673d-47d2-b58d-241fe8756dd1" />
+
+
+**What happened:**
+**Cause:**
+**Fix:**
+**What I learned:**
+
+### 5. Barrier list emptied straight after being filled
+<img width="1094" height="232" alt="05-list-wiped" src="https://github.com/user-attachments/assets/94f1f531-72bc-4e30-b49b-16c5315dad4e" />
+
+
+**What happened:**
+**Cause:**
+**Fix:**
+**What I learned:**
+
+### 6. Duplicate hard-coded barrier list
+<img width="1466" height="270" alt="06-duplicate-barriers" src="https://github.com/user-attachments/assets/5b24601e-767c-49e6-aa53-6d555d8d1a73" />
+
+
+**What happened:**
+**Cause:**
+**Fix:**
+**What I learned:**
+
+### 7. Game loop put inside Barriers.py
+<img width="1092" height="327" alt="07-loop-in-wrong-file" src="https://github.com/user-attachments/assets/49ed62d4-1eba-4541-8143-28d5d598fce1" />
+
+
+**What happened:**
+**Cause:**
+**Fix:**
+**What I learned:**
+
+### 8. Only one barrier drawn each frame
+
+<img width="908" height="232" alt="08-draw-all" src="https://github.com/user-attachments/assets/17462a84-4c9a-46f2-b22f-402bd758624b" />
+
+**What happened:**
+**Cause:**
+**Fix:**
+**What I learned:**
+
+### 9. Tests wouldn't run: pytest not installed and `python` not recognised
+*[Screenshot: the ModuleNotFoundError and "Python was not found" messages, then the fixed run.]*
+
+**What happened:**
+**Cause:**
+**Fix:**
+**What I learned:**
+
+### 10. No way to try the barriers by hand
+*[Screenshot: main.py only showing barriers, then barriers with holes after adding the test lasers.]*
+
+**What happened:**
+**Cause:**
+**Fix:**
+**What I learned:**
+
+## Testing
+
+*[One sentence on how you tested: automated pytest tests plus manual testing in main.py.]*
+
+| ID | Test | Requirement | Type | Expected | Result |
+| --- | --- | --- | --- | --- | --- |
+| T1 | `test_barrier_has_one_block_for_every_1_in_the_grid` | | Normal | Number of bricks = number of 1s in `grid` | |
+| T2 | `test_bullet_hitting_barrier_removes_blocks_and_bullet` | | Normal | Fewer bricks than before; bullet removed | |
+| T3 | `test_bullet_that_misses_changes_nothing` | | Boundary | Brick count unchanged; bullet still exists | |
+| T4 | `test_no_bullets_does_not_crash` | | Erroneous | No crash with an empty bullet group | |
+| M1 | Manual: press Space under a barrier | | Normal | Hole appears from the bottom; laser disappears | |
+| M2 | Manual: press A above a barrier | | Normal | Hole appears from the top; laser disappears | |
+| M3 | Manual: fire into the gap between barriers | | Boundary | Laser passes through; no bricks removed | |
+
+*[Screenshot: `py -m pytest -v` output with every test PASSED.]*
+*[Screenshots: barriers chipped from below and from above in manual testing.]*
+
+## Use of AI
+
+I used AI to help me create the layout of my wiki so I could organise it in a more readable way, also to help me further understand the code i was using to create the game.
