@@ -162,5 +162,13 @@ Tests are in `tests/test_player.py` and run with `python -m pytest -v`.
 | T2 | Enemy bullet moves down 30 px in 0.1 s | FR-P3 | Normal | bottom 100 → 130 | Pass |
 | T3 | Bullet touching the top edge is removed | FR-P6 | Boundary | group empty | Pass |
 | T4 | Bullet 1 pixel on screen is kept | FR-P6 | Boundary | group still has 1 | Pass |
+| T5 | Player moves left 30 px in 0.1 s | FR-P1 | Normal | x 380 → 350 | Pass |
+| T6 | Player moves right 30 px in 0.1 s | FR-P1 | Normal | x 380 → 410 | Pass |
+| T7 | Player does not move with direction 0 | FR-P1 | Normal | x stays 380 | Pass |
+| T8 | Player at left edge cannot go further left | FR-P2 | Boundary | left stays 0 | Pass |
+| T9 | Player at right edge cannot go further right | FR-P2 | Boundary | right stays 800 | Pass |
+| T10 | Player moves back straight away after pushing into the edge | FR-P2 | State | x = 30 after one step right | Pass |
 
 <img width="1389" height="390" alt="image" src="https://github.com/user-attachments/assets/b6ea3add-1c42-4c9d-a1ef-37049d9193b9" />
+<img width="1384" height="444" alt="image" src="https://github.com/user-attachments/assets/483c3a6c-98f1-450c-842e-8696044b964e" />
+
