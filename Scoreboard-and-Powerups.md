@@ -133,10 +133,11 @@ Then the refined tests following up:
  
 NOTES 
 
-T12 and T13 need random.randint to be replaced with a fixed value (for example with unittest.mock.patch), because the real x is random.
-T14 and T15 set powerup.y directly (600 and 601), then call update(0, screen_rect).
-T7 draws onto a plain pygame.Surface((800, 600)), so no window is needed.
-I've put "Pass" in every row to match your example, so change any that fail when you actually run them.
+- T12 and T13 need random.randint to be replaced with a fixed value (for example with unittest.mock.patch), because the real x is random.
+- T14 and T15 set powerup.y directly (600 and 601), then call update(0, screen_rect).
+- T7 draws onto a plain pygame.Surface((800, 600)), so no window is needed.
+
+
 
 
 
