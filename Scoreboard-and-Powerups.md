@@ -10,30 +10,20 @@ My files: scoreboard.py, powerup.py, tests/test_scoreboard.py, tests/test_poweru
 
 2. My requirements
 
-! ID !! Requirement !! Status
-|-
-| FR-S1 || The score shall start at 0. || COMPLETED
-|-
-| FR-S2 || When an alien is shot, its points shall be added to the score. || COMPLETED
-|-
-| FR-S3 || Points that are 0 or negative shall be ignored, so the score can't go down by mistake. || COMPLETED
-|-
-| FR-S4 || The score shall be shown in white text (size 15) in the top left corner of the screen. || COMPLETED
-|-
-| FR-U1 || A power-up shall appear at the top of the screen at a random spot and fall downwards. || COMPLETED
-|-
-| FR-U2 || A power-up shall always appear fully on the screen, never cut off at the left or right edge. || COMPLETED
-|-
-| FR-U3 || A power-up shall be removed when it falls past the bottom of the screen. || COMPLETED
-|-
-| FR-U4 || When the player catches a power-up, the player shall gain 1 extra life. || COMPLETED
-|-
-| FR-U5 || A power-up shall be removed once it is caught, so it can't be collected twice. || COMPLETED
-|-
-| NFR-U1 || The power-up speed shall be in pixels per second (240), so it falls at the same speed on any computer. || COMPLETED
-|-
-| NFR-U2 || The scoreboard and power-up code shall be importable by tests without opening a game window. || COMPLETED
-|
+<table border="1">
+  <tr><th>ID</th><th>Requirement</th><th>Status</th></tr>
+  <tr><td>FR-S1</td><td>The score shall start at 0.</td><td>COMPLETED</td></tr>
+  <tr><td>FR-S2</td><td>When an alien is shot, its points shall be added to the score.</td><td>COMPLETED</td></tr>
+  <tr><td>FR-S3</td><td>Points that are 0 or negative shall be ignored, so the score can't go down by mistake.</td><td>COMPLETED</td></tr>
+  <tr><td>FR-S4</td><td>The score shall be shown in white text (size 15) in the top left corner of the screen.</td><td>COMPLETED</td></tr>
+  <tr><td>FR-U1</td><td>A power-up shall appear at the top of the screen at a random spot and fall downwards.</td><td>COMPLETED</td></tr>
+  <tr><td>FR-U2</td><td>A power-up shall always appear fully on the screen, never cut off at the left or right edge.</td><td>COMPLETED</td></tr>
+  <tr><td>FR-U3</td><td>A power-up shall be removed when it falls past the bottom of the screen.</td><td>COMPLETED</td></tr>
+  <tr><td>FR-U4</td><td>When the player catches a power-up, the player shall gain 1 extra life.</td><td>COMPLETED</td></tr>
+  <tr><td>FR-U5</td><td>A power-up shall be removed once it is caught, so it can't be collected twice.</td><td>COMPLETED</td></tr>
+  <tr><td>NFR-U1</td><td>The power-up speed shall be in pixels per second (240), so it falls at the same speed on any computer.</td><td>COMPLETED</td></tr>
+  <tr><td>NFR-U2</td><td>The scoreboard and power-up code shall be importable by tests without opening a game window.</td><td>COMPLETED</td></tr>
+</table>
 
 
 DESIGN
