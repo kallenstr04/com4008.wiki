@@ -189,7 +189,12 @@ Tests are in `tests/test_player.py` and run with `python -m pytest -v`.
 | T14 | Shot 399 ms after the last one | FR-P5 | Boundary | can_shoot = False | Pass |
 | T15 | Shot exactly 400 ms after the last one | FR-P5 | Boundary | can_shoot = True | Pass |
 | T16 | Shot 1000 ms after the last one | FR-P5 | Normal | can_shoot = True | Pass |
-
+| T17 | New player starts with 3 lives | FR-P8 | Normal | lives = 3 | Pass |
+| T18 | Losing a life goes 3 → 2 and respawns at the centre | FR-P9 | Normal / State | lives = 2, centre = (400, 560) | Pass |
+| T19 | Hit while protected does not take a life | FR-P10 | Failure | lose_life gives False, lives stay 2 | Pass |
+| T20 | Hit exactly when protection ends (3000 ms) takes a life | FR-P10 | Boundary | lives = 1 | Pass |
+| T21 | Three hits make the game over | FR-P11 | State | lives = 0, is_game_over() = True | Pass |
+| T22 | Lives never go below 0 | FR-P11 | Failure | lose_life gives False, lives stay 0 | Pass |
 <img width="1389" height="390" alt="image" src="https://github.com/user-attachments/assets/b6ea3add-1c42-4c9d-a1ef-37049d9193b9" />
 <img width="1384" height="444" alt="image" src="https://github.com/user-attachments/assets/483c3a6c-98f1-450c-842e-8696044b964e" />
 <img width="1271" height="599" alt="image" src="https://github.com/user-attachments/assets/3de9fd9b-c893-4c6b-990e-2e72055b88d2" />
