@@ -152,6 +152,21 @@ its a very sneaky mistake
 
 
 
+### 7. One SyntaxError in the test file stopped every test from running
+
+**What happened:** When I ran `python -m pytest -v`, no tests ran at all. pytest showed `ERROR tests/test_player.py`, `SyntaxError: invalid syntax` on line 87 and `Interrupted: 1 error during collection`.
+
+<img width="1245" height="241" alt="image" src="https://github.com/user-attachments/assets/b88a5074-1c96-494b-8eb5-c77a47202f3c" />
+
+
+**Cause:** While adding the new shooting tests I accidentally deleted the `30` at the end of an older test, so line 87 said `assert player.rect.x ==` with nothing after `==`. pytest has to read (collect) the whole file before it can run any test, so one broken line stopped all of them, even the tests that were already working. I also found a second typo, `plyer` instead of `player`, which would have made the 3 parametrize tests fail with a NameError.
+
+**Fix:** I put the `30` back (`assert player.rect.x == 30`) and changed `plyer` to `player`.
+
+**What I learned:** "Error during collection" means the file itself is broken, not one test. And editing near old code can break it by accident, so I should run all the tests again after every change, not just the new ones.
+
+
+
 
 ## Testing
 Tests are in `tests/test_player.py` and run with `python -m pytest -v`.
