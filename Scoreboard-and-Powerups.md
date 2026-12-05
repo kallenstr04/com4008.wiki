@@ -23,8 +23,9 @@ I split the brief into smaller "shall" statements so I could test each one
 - Then: the score is 30
 
 
+DESIGN
 
-<head></head><div style="caret-color: auto; color: inherit; font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; position: relative;"><div><article role="article" tabindex="0" aria-setsize="4" aria-posinset="4" aria-label="Message 4 of 4"><div><div><div><div><div><div><h2 dir="ltr" aria-level="4">Design</h2><p dir="ltr"><strong>Classes and functions (in powerup.py):</strong></p><div dir="ltr">
+
 Part , What it stores , What it does
 
 PowerUp(pygame.sprite.Sprite) , image, rect, y, SIZE, SPEED , update(elapsed, screen_rect) moves it down and calls kill() when it falls off the bottom. apply(player) gives the player an extra life and then calls kill()
