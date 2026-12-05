@@ -192,4 +192,6 @@ Tests are in `tests/test_player.py` and run with `python -m pytest -v`.
 
 <img width="1389" height="390" alt="image" src="https://github.com/user-attachments/assets/b6ea3add-1c42-4c9d-a1ef-37049d9193b9" />
 <img width="1384" height="444" alt="image" src="https://github.com/user-attachments/assets/483c3a6c-98f1-450c-842e-8696044b964e" />
+<img width="1271" height="599" alt="image" src="https://github.com/user-attachments/assets/3de9fd9b-c893-4c6b-990e-2e72055b88d2" />
+
 
