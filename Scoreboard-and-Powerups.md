@@ -142,7 +142,8 @@ When an alien gets shot, we just call scoreboard.alien_shot(invader.points) sinc
 When you hit a power-up, pygame.sprite.spritecollide(player, powerups, True) catches it and apply(player) adds a life, just needs Adrian's Player class to have .lives.
 
 7. Use of Ai 
-I used Claude to help with git, pytest and drafting the tests and Wiki. I typed the code, ran the tests and made the commits myself.
+
+I used Claude to help with git, pytest and drafting the tests and part of the Wiki. It also helped , ran the tests and made the commits myself.
 
 8. Links for websites I used to assist me with the python coding 
 
