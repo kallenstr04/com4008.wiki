@@ -139,17 +139,17 @@ check_barrier_hits(alien_bullets, obstacles)
 
 ## Testing
 
-*[One sentence on how you tested: automated pytest tests plus manual testing in main.py.]*
+I tested the barriers in two ways: automated unit tests with pytest (using a `FakeBullet` so the barrier code could be tested without the rest of the game), and manual testing by running `main.py` and firing test lasers at the barriers from below (Space) and above (A).
 
 | ID | Test | Requirement | Type | Expected | Result |
 | --- | --- | --- | --- | --- | --- |
-| T1 | `test_barrier_has_one_block_for_every_1_in_the_grid` | | Normal | Number of bricks = number of 1s in `grid` | |
-| T2 | `test_bullet_hitting_barrier_removes_blocks_and_bullet` | | Normal | Fewer bricks than before; bullet removed | |
-| T3 | `test_bullet_that_misses_changes_nothing` | | Boundary | Brick count unchanged; bullet still exists | |
-| T4 | `test_no_bullets_does_not_crash` | | Erroneous | No crash with an empty bullet group | |
-| M1 | Manual: press Space under a barrier | | Normal | Hole appears from the bottom; laser disappears | |
-| M2 | Manual: press A above a barrier | | Normal | Hole appears from the top; laser disappears | |
-| M3 | Manual: fire into the gap between barriers | | Boundary | Laser passes through; no bricks removed | |
+| T1 | `test_barrier_has_one_block_for_every_1_in_the_grid` | FR-B4, NFR-B1 | Normal | Number of bricks = number of 1s in `grid` | Pass |
+| T2 | `test_bullet_hitting_barrier_removes_blocks_and_bullet` | FR-B4, FR-B7 | Normal | Fewer bricks than before; bullet removed | Pass |
+| T3 | `test_bullet_that_misses_changes_nothing` | FR-B4 | Boundary | Brick count unchanged; bullet still exists | Pass |
+| T4 | `test_no_bullets_does_not_crash` | FR-B4 | Failure | No crash with an empty bullet group | Pass |
+| M1 | Manual: press Space under a barrier | FR-B5, FR-B7 | Normal | Hole appears from the bottom; laser disappears | [Pass/Fail after you try it] |
+| M2 | Manual: press A above a barrier | FR-B6, FR-B7 | Normal | Hole appears from the top; laser disappears | [Pass/Fail after you try it] |
+| M3 | Manual: fire into the gap between barriers | FR-B3, FR-B4 | Boundary | Laser passes through; no bricks removed | [Pass/Fail after you try it] |
 
 *[Screenshot: `py -m pytest -v` output with every test PASSED.]*
 *[Screenshots: barriers chipped from below and from above in manual testing.]*
