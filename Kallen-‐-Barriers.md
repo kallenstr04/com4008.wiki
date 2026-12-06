@@ -19,24 +19,24 @@ My chosen requirement:
 | ID | Requirement | Status |
 | --- | --- | --- |
 | FR-B1 | The game shall display four barriers. | Done |
-| FR-B2 | The barriers shall be green. | Not done: currently yellow `(243,216,63)` |
+| FR-B2 | The barriers shall be green. | Not done: currently yellow (243,216,63) |
 | FR-B3 | The barriers shall be evenly spaced across the screen, near the bottom, above the player. | Done |
 | FR-B4 | A barrier shall diminish gradually, losing only the bricks a bullet touches, not the whole barrier at once. | Done |
 | FR-B5 | A barrier shall be damaged when hit by a bullet fired by the defender (player). | Done with test lasers; joining with the team's player bullets still to do |
 | FR-B6 | A barrier shall be damaged when hit by a bullet fired by an invader. | Done with test lasers; joining with the team's invader bullets still to do |
 | FR-B7 | A bullet that hits a barrier shall be removed, so it cannot pass through. | Done |
-| NFR-B1 | The barrier's shape, brick size and number of barriers shall be set in one place (`grid`, `BLOCK_SIZE`, `NUM_BARRIERS`), so they can be changed without rewriting code. | Done |
-| NFR-B2 | The barrier code shall be kept in `Barriers.py`, separate from the game loop, so it can be tested on its own and joined to the team's code. | Done |
+| NFR-B1 | The barrier's shape, brick size and number of barriers shall be set in one place (grid, BLOCK_SIZE, NUM_BARRIERS), so they can be changed without rewriting code. | Done |
+| NFR-B2 | The barrier code shall be kept in Barriers.py, separate from the game loop, so it can be tested on its own and joined to the team's code. | Done |
 
 ## Design
 
 | Part | What it stores | What it does |
 | --- | --- | --- |
-| `Block` | Its `image` (a small `BLOCK_SIZE` × `BLOCK_SIZE` coloured square) and its `rect` (position and size on screen) | One brick of a barrier. It's a pygame sprite, so it can be grouped, drawn, checked for collisions and removed. |
-| `Obstacle` | `blocks_group`: a sprite `Group` holding all of that barrier's `Block` sprites | Reads `grid` and creates a `Block` wherever there is a `1`, placing it at the barrier's `x, y` plus column/row × `BLOCK_SIZE`. Together the bricks make one barrier. |
-| `check_barrier_hits()` | Nothing (it's a function). It takes a group of lasers and the list of obstacles. | Checks every laser against every barrier. `spritecollide(..., True)` deletes the bricks a laser touches, then `laser.kill()` removes the laser. |
-| Barrier placement (`main.py`) | `NUM_BARRIERS`, `barrier_y`, `gap` and the `obstacles` list | Works out an equal gap from the screen width, creates 4 `Obstacle`s at `SCREEN_HEIGHT - 150`, and stores them in a list so they can be drawn and checked each frame. |
-| `Laser` (manual test only, `main.py`) | Its `image` (a 4 × 14 white bar), `rect` and `speed` | Moves by `speed` every frame (negative = up, positive = down) and removes itself when it leaves the screen. A stand-in for the team's real bullets during manual testing. |
+|`Block | Its `image` (a small BLOCK_SIZE × BLOCK_SIZE coloured square) and its rect (position and size on screen) | One brick of a barrier. It's a pygame sprite, so it can be grouped, drawn, checked for collisions and removed. |
+| Obstacle | blocks_group: a sprite Group holding all of that barrier's Block sprites | Reads grid and creates a Block wherever there is a 1, placing it at the barrier's x, y plus column/row × BLOCK_SIZE. Together the bricks make one barrier. |
+| check_barrier_hits() | Nothing (it's a function). It takes a group of lasers and the list of obstacles. | Checks every laser against every barrier. spritecollide(..., True) deletes the bricks a laser touches, then laser.kill() removes the laser. |
+| Barrier placement (main.py) | NUM_BARRIERS, barrier_y, gap and the obstacles list | Works out an equal gap from the screen width, creates 4 Obstacle`s at SCREEN_HEIGHT - 150, and stores them in a list so they can be drawn and checked each frame. |
+| Laser (manual test only, main.py) | Its image (a 4 × 14 white bar), rect and speed | Moves by speed every frame (negative = up, positive = down) and removes itself when it leaves the screen. A stand-in for the team's real bullets during manual testing. |
 
 **How it joins with the team**
 
