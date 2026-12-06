@@ -16,24 +16,17 @@ My chosen requirement:
 
 ## Requirements
 
-<html>
-<body>
-<!--StartFragment-->
-ID | Requirement | Status
--- | -- | --
-FR-B1 | The game shall display four barriers. | Done
-FR-B2 | The barriers shall be green. | Not done: currently yellow (243,216,63)
-FR-B3 | The barriers shall be evenly spaced across the screen, near the bottom, above the player. | Done
-FR-B4 | A barrier shall diminish gradually, losing only the bricks a bullet touches, not the whole barrier at once. | Done
-FR-B5 | A barrier shall be damaged when hit by a bullet fired by the defender (player). | Done with test lasers; joining with the team's player bullets still to do
-FR-B6 | A barrier shall be damaged when hit by a bullet fired by an invader. | Done with test lasers; joining with the team's invader bullets still to do
-FR-B7 | A bullet that hits a barrier shall be removed, so it cannot pass through. | Done
-NFR-B1 | The barrier's shape, brick size and number of barriers shall be set in one place (grid, BLOCK_SIZE, NUM_BARRIERS), so they can be changed without rewriting code. | Done
-NFR-B2 | The barrier code shall be kept in Barriers.py, separate from the game loop, so it can be tested on its own and joined to the team's code.
-
-<!--EndFragment-->
-</body>
-</html>
+| ID | Requirement | Status |
+| --- | --- | --- |
+| FR-B1 | The game shall display four barriers. | Done |
+| FR-B2 | The barriers shall be green. | Not done: currently yellow `(243,216,63)` |
+| FR-B3 | The barriers shall be evenly spaced across the screen, near the bottom, above the player. | Done |
+| FR-B4 | A barrier shall diminish gradually, losing only the bricks a bullet touches, not the whole barrier at once. | Done |
+| FR-B5 | A barrier shall be damaged when hit by a bullet fired by the defender (player). | Done with test lasers; joining with the team's player bullets still to do |
+| FR-B6 | A barrier shall be damaged when hit by a bullet fired by an invader. | Done with test lasers; joining with the team's invader bullets still to do |
+| FR-B7 | A bullet that hits a barrier shall be removed, so it cannot pass through. | Done |
+| NFR-B1 | The barrier's shape, brick size and number of barriers shall be set in one place (`grid`, `BLOCK_SIZE`, `NUM_BARRIERS`), so they can be changed without rewriting code. | Done |
+| NFR-B2 | The barrier code shall be kept in `Barriers.py`, separate from the game loop, so it can be tested on its own and joined to the team's code. | Done |
 
 ## Design
 
