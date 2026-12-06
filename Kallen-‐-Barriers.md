@@ -156,7 +156,7 @@ I tested the barriers in two ways: automated unit tests with pytest (using a `Fa
 
 Screenshots of us testing the merged code:
 
-<img width="1400" height="1400" alt="image" src="https://github.com/user-attachments/assets/b040d99d-d687-4e46-8bba-f1ba8088a713" />
+<img width="1400" height="600" alt="image" src="https://github.com/user-attachments/assets/b040d99d-d687-4e46-8bba-f1ba8088a713" />
 
 
 *[Screenshots: barriers chipped from below and from above in manual testing.]*
