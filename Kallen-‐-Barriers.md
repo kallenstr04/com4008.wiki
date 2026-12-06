@@ -152,11 +152,11 @@ I tested the barriers in two ways: automated unit tests with pytest (using a `Fa
 | M3 | Manual: fire into the gap between barriers | FR-B3, FR-B4 | Boundary | Laser passes through; no bricks removed | [Pass/Fail after you try it] |
 
 *[Screenshot: `py -m pytest -v` output with every test PASSED.]*
-<img width="550" height="1400" alt="image" src="https://github.com/user-attachments/assets/f65b3210-3509-46ad-aa8e-7acbc8bcffb2" />
+<img width="1400" height="1400" alt="image" src="https://github.com/user-attachments/assets/f65b3210-3509-46ad-aa8e-7acbc8bcffb2" />
 
 Screenshots of us testing the merged code:
 
-<img width="550" height="1400" alt="image" src="https://github.com/user-attachments/assets/b040d99d-d687-4e46-8bba-f1ba8088a713" />
+<img width="1400" height="1400" alt="image" src="https://github.com/user-attachments/assets/b040d99d-d687-4e46-8bba-f1ba8088a713" />
 
 
 *[Screenshots: barriers chipped from below and from above in manual testing.]*
