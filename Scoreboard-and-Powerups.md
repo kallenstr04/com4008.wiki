@@ -119,6 +119,21 @@ NOTES
 
 
 
+<img width="1413" height="470" alt="Screenshot 2026-12-06 at 21 58 45" src="https://github.com/user-attachments/assets/e06e2aa3-56ab-4d51-85b6-a65ba8acb9af" />
+
+
+
+NOTE
+
+The test failed due to my code missing a crucial part (apply) which didn't allow the pieces of code to merge and therefore will be fixed 
+
+
+
+This is where we merged the codes together and tested to see if it is fully functional (tests show 100%)
+
+<img width="1101" height="647" alt="Screenshot 2026-12-06 at 21 58 01" src="https://github.com/user-attachments/assets/0499b319-b3af-4805-99bf-bba391a8c9a7" />
+
+
 
 6. How my part fits with the team's code
 
