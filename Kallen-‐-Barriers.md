@@ -50,7 +50,8 @@ check_barrier_hits(alien_bullets, obstacles)
 ## Problems I ran into
 
 ### 1. Hard-coded 3 for block size and spacing
-![Original vs fixed](images/01-block-size.png)
+<img width="1255" height="403" alt="01-block-size" src="https://github.com/user-attachments/assets/4aecc372-b09c-41d7-ab83-79fbbf9c919e" />
+
 
 **What happened:**
 **Cause:**
@@ -58,7 +59,8 @@ check_barrier_hits(alien_bullets, obstacles)
 **What I learned:**
 
 ### 2. Only one barrier, placed near the top-left
-![Original vs fixed](images/02-single-barrier.png)
+<img width="1398" height="346" alt="02-single-barrier" src="https://github.com/user-attachments/assets/350993b9-9436-4aa5-aaa3-86e90e82a86a" />
+
 
 **What happened:**
 **Cause:**
@@ -66,7 +68,8 @@ check_barrier_hits(alien_bullets, obstacles)
 **What I learned:**
 
 ### 3. `screen_height` is not defined
-![Error vs fixed](images/03-name-error.png)
+<img width="1146" height="327" alt="03-name-error" src="https://github.com/user-attachments/assets/6b8dc97a-560d-4fde-b2f0-adced12d2240" />
+
 
 **What happened:**
 **Cause:**
