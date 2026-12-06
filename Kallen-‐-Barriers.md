@@ -32,18 +32,11 @@ My chosen requirement:
 
 | Part | What it stores | What it does |
 | --- | --- | --- |
-| `Block` | | |
-| `Obstacle` | | |
-| `check_barrier_hits()` | | |
-| Barrier placement (`main.py`) | | |
-| `Laser` (manual test only, `main.py`) | | |
-
-**Design decisions:**
-- *[Why each barrier is made of many small bricks instead of one image]*
-- *[Why BLOCK_SIZE is one named constant]*
-- *[Why barrier positions are calculated instead of typed in]*
-- *[Why check_barrier_hits takes the lasers as an input]*
-- *[Why Barriers.py holds no window or game loop]*
+| `Block` | Its `image` (a small `BLOCK_SIZE` × `BLOCK_SIZE` coloured square) and its `rect` (position and size on screen) | One brick of a barrier. It's a pygame sprite, so it can be grouped, drawn, checked for collisions and removed. |
+| `Obstacle` | `blocks_group`: a sprite `Group` holding all of that barrier's `Block` sprites | Reads `grid` and creates a `Block` wherever there is a `1`, placing it at the barrier's `x, y` plus column/row × `BLOCK_SIZE`. Together the bricks make one barrier. |
+| `check_barrier_hits()` | Nothing (it's a function). It takes a group of lasers and the list of obstacles. | Checks every laser against every barrier. `spritecollide(..., True)` deletes the bricks a laser touches, then `laser.kill()` removes the laser. |
+| Barrier placement (`main.py`) | `NUM_BARRIERS`, `barrier_y`, `gap` and the `obstacles` list | Works out an equal gap from the screen width, creates 4 `Obstacle`s at `SCREEN_HEIGHT - 150`, and stores them in a list so they can be drawn and checked each frame. |
+| `Laser` (manual test only, `main.py`) | Its `image` (a 4 × 14 white bar), `rect` and `speed` | Moves by `speed` every frame (negative = up, positive = down) and removes itself when it leaves the screen. A stand-in for the team's real bullets during manual testing. |
 
 **How it joins with the team**
 
