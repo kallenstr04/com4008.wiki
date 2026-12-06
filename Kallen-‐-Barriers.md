@@ -1,7 +1,7 @@
 # Kallen - Barriers
 
-**Branch:** *[your branch name]*
-**Issue:** *[issue number / link]*
+**Branch:** *Kallen - Barriers*
+**Issue:** *#3*
 **Files:** `Barriers.py`, `main.py`, `tests/test_barriers.py`
 
 ## Brief
