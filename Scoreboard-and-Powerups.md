@@ -143,7 +143,19 @@ When you hit a power-up, pygame.sprite.spritecollide(player, powerups, True) cat
 
 7. Use of Ai 
 
-I used Claude to help with git, pytest and drafting the tests and part of the Wiki. It also helped , ran the tests and made the commits myself.
+Use of Claude
+
+I used Claude (an AI assistant) to help me learn while I built the Scoreboard and Power-up parts of the game. We went through the brief together so I understood what each part needed to do: a score shown in the top left that goes up when an alien is shot, and a power-up that falls down the screen and gives the player an extra life when caught.
+
+
+Claude explained new ideas to me one step at a time, such as classes, drawing text with render and blit, Sprites and Groups, super().__init__(), and using elapsed time so movement is the same at any frame rate. It also explained why kill() stops a power-up being used twice, and why I keep the height as a decimal in self.y and then turn it into a whole number for self.rect.y, so slow movement isn't lost.
+
+
+It gave me ideas for how to lay out the code and some example code, but I typed everything in myself, then ran it and tested it using the small main() function in each file. Claude also looked over my files and told me about mistakes, like having the apply method written twice in PowerUp, and I fixed these myself. It gave me a first draft of this section and the Wiki page layout, which I read through and changed.
+
+
+I made all of my commits myself, one small step at a time, and I understand every line of my code. For example, alien_shot ignores points that are zero or less, so a bad value can't lower the score, and apply adds 1 to player.lives and then removes the power-up.
+
 
 8. Links for websites I used to assist me with the python coding 
 
