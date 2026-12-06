@@ -161,3 +161,12 @@ check_barrier_hits(alien_bullets, obstacles)
 ## Use of AI
 
 I used AI to help me create the layout of my wiki so I could organise it in a more readable way, also to help me further understand the code i was using to create the game.
+
+## Links that helped me with the code:
+
+- https://www.youtube.com/watch?v=PFMoo_dvhyw&t=3591s
+- https://www.pygame.org/docs/ref/sprite.html
+- https://www.w3schools.com/python/python_classes.asp
+- https://docs.pytest.org/en/stable/getting-started.html
+- https://www.pygame.org/docs/
+
