@@ -59,7 +59,7 @@ check_barrier_hits(alien_bullets, obstacles)
 
 **Fix:** Added BLOCK_SIZE = 3 at the top of Barriers.py and used it for both the brick size and the spacing. I also made Block take its x, y position so each brick is placed when it's created.
 
-**What I learned:*I learned that it was easier to make all of the barriers one 'entity'/value so they all moved in conjunction and improved organisation* 
+**What I learned:**I learned that it was easier to make all of the barriers one 'entity'/value so they all moved in conjunction and improved organisation 
 
 ### 2. Only one barrier, placed near the top-left
 <img width="1398" height="346" alt="02-single-barrier" src="https://github.com/user-attachments/assets/350993b9-9436-4aa5-aaa3-86e90e82a86a" />
