@@ -44,8 +44,9 @@ My chosen requirement:
 check_barrier_hits(player_bullets, obstacles)  
 check_barrier_hits(alien_bullets, obstacles)
 ```
+<img width="550" height="550" alt="Screenshot 2026-12-07 110738" src="https://github.com/user-attachments/assets/15e2b734-c48f-4895-88f7-f9951a788538" />
 
-*[Screenshot: the 4 barriers in the game window.]*
+
 
 ## Problems I ran into
 
