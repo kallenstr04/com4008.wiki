@@ -100,49 +100,6 @@ check_barrier_hits(alien_bullets, obstacles)
 
 **Fix:** Moved obstacles = [] to before the loop, so the list is created first and then filled.
 
-### 6. Duplicate hard-coded barrier list
-<img width="1466" height="270" alt="06-duplicate-barriers" src="https://github.com/user-attachments/assets/5b24601e-767c-49e6-aa53-6d555d8d1a73" />
-
-
-**What happened:**
-**Cause:**
-**Fix:**
-**What I learned:**
-
-### 7. Game loop put inside Barriers.py
-<img width="1092" height="327" alt="07-loop-in-wrong-file" src="https://github.com/user-attachments/assets/49ed62d4-1eba-4541-8143-28d5d598fce1" />
-
-
-**What happened:**
-**Cause:**
-**Fix:**
-**What I learned:**
-
-### 8. Only one barrier drawn each frame
-
-<img width="908" height="232" alt="08-draw-all" src="https://github.com/user-attachments/assets/17462a84-4c9a-46f2-b22f-402bd758624b" />
-
-**What happened:**
-**Cause:**
-**Fix:**
-**What I learned:**
-
-### 9. Tests wouldn't run: pytest not installed and `python` not recognised
-*[Screenshot: the ModuleNotFoundError and "Python was not found" messages, then the fixed run.]*
-
-**What happened:**
-**Cause:**
-**Fix:**
-**What I learned:**
-
-### 10. No way to try the barriers by hand
-*[Screenshot: main.py only showing barriers, then barriers with holes after adding the test lasers.]*
-
-**What happened:**
-**Cause:**
-**Fix:**
-**What I learned:**
-
 ## Testing
 
 I tested the barriers in two ways: automated unit tests with pytest (using a `FakeBullet` so the barrier code could be tested without the rest of the game), and manual testing by running `main.py` and firing test lasers at the barriers from below (Space) and above (A).
