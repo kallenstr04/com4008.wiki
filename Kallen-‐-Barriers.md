@@ -153,9 +153,9 @@ I tested the barriers in two ways: automated unit tests with pytest (using a `Fa
 | T2 | `test_bullet_hitting_barrier_removes_blocks_and_bullet` | FR-B4, FR-B7 | Normal | Fewer bricks than before; bullet removed | Pass |
 | T3 | `test_bullet_that_misses_changes_nothing` | FR-B4 | Boundary | Brick count unchanged; bullet still exists | Pass |
 | T4 | `test_no_bullets_does_not_crash` | FR-B4 | Failure | No crash with an empty bullet group | Pass |
-| M1 | Manual: press Space under a barrier | FR-B5, FR-B7 | Normal | Hole appears from the bottom; laser disappears | [Pass/Fail after you try it] |
-| M2 | Manual: press A above a barrier | FR-B6, FR-B7 | Normal | Hole appears from the top; laser disappears | [Pass/Fail after you try it] |
-| M3 | Manual: fire into the gap between barriers | FR-B3, FR-B4 | Boundary | Laser passes through; no bricks removed | [Pass/Fail after you try it] |
+| M1 | Manual: press Space under a barrier | FR-B5, FR-B7 | Normal | Hole appears from the bottom; laser disappears | [Pass] |
+| M2 | Manual: press A above a barrier | FR-B6, FR-B7 | Normal | Hole appears from the top; laser disappears | [Pass] |
+| M3 | Manual: fire into the gap between barriers | FR-B3, FR-B4 | Boundary | Laser passes through; no bricks removed | [Pass |
 
 *[Screenshot: `py -m pytest -v` output with every test PASSED.]*
 <img width="1300" height="500" alt="image" src="https://github.com/user-attachments/assets/f65b3210-3509-46ad-aa8e-7acbc8bcffb2" />
@@ -169,7 +169,7 @@ Screenshots of us testing the merged code:
 
 ## Use of AI
 
-I used AI to help me create the layout of my wiki so I could organise it in a more readable way, also to help me further understand the code i was using to create the game.
+I used AI to help me create the layout and comparison images for my wiki so I could organise it in a more readable way, also to help me further understand the code i was using to create the game.
 
 ## Links that helped me with the code:
 
