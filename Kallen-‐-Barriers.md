@@ -53,17 +53,11 @@ check_barrier_hits(alien_bullets, obstacles)
 ### 1. Hard-coded 3 for block size and spacing
 <img width="1255" height="403" alt="01-block-size" src="https://github.com/user-attachments/assets/4aecc372-b09c-41d7-ab83-79fbbf9c919e" />
 
-
-**What happened:**
-**Cause:**
-**Fix:**
-**What I learned:**
-
 ### 2. Only one barrier, placed near the top-left
 <img width="1398" height="346" alt="02-single-barrier" src="https://github.com/user-attachments/assets/350993b9-9436-4aa5-aaa3-86e90e82a86a" />
 
 
-**What happened:**
+**What happened:*the original code only put one barrier in at the top left of the screen*
 **Cause:**
 **Fix:**
 **What I learned:**
