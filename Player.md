@@ -211,3 +211,30 @@ I used Claude (an AI assistant) as a tutor while building my part. It:
 
 I made all the commits myself, one step at a time, and I can explain every line of my code. The problems in the "Problems I ran into" section are real mistakes I made and fixed.
 
+
+## Sources
+
+**Module material **
+- COM4008 CW1 Assignment Brief 2026-27 – the player requirement and marking criteria.
+- Pygame Foundations and the Game Loop, and Building the Movement Prototype – game loop order (input, update, draw, flip), `clock.tick()` and elapsed time, `get_pressed()` for movement.
+-Lecture 12, PyGame II – sprites and groups, `kill()`, `groupcollide` / `spritecollide`, lives and game state, testing game rules with pytest.
+- Pages Defining Classes and  Inheritance – classes, `self`, `__init__`, `super().__init__()`.
+- Pages  Discovering and Managing Requirements,Designing an Effective Test Strategy and Automated Testing – "shall" requirements with IDs, normal / boundary / failure tests, Arrange-Act-Assert, fixtures and parametrize.
+
+**Pygame documentation**
+- pygame.sprite (Sprite, Group, groupcollide, spritecollide): https://www.pygame.org/docs/ref/sprite.html
+- pygame.Rect (get_rect, clamp_ip, colliderect): https://www.pygame.org/docs/ref/rect.html
+- pygame.key (get_pressed): https://www.pygame.org/docs/ref/key.html
+- pygame.time (Clock.tick, get_ticks): https://www.pygame.org/docs/ref/time.html
+- pygame.font (Font, render): https://www.pygame.org/docs/ref/font.html
+- pygame.draw (polygon, rect) and pygame.Surface (SRCALPHA): https://www.pygame.org/docs/ref/draw.html , https://www.pygame.org/docs/ref/surface.html
+
+**pytest documentation**
+- Fixtures: https://docs.pytest.org/en/stable/how-to/fixtures.html
+- Parametrize: https://docs.pytest.org/en/stable/how-to/parametrize.html
+
+**W3Schools** 
+- Python Classes/Objects: https://www.w3schools.com/python/python_classes.asp
+- Python Inheritance: https://www.w3schools.com/python/python_inheritance.asp
+
+
