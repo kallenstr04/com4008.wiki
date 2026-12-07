@@ -53,41 +53,52 @@ check_barrier_hits(alien_bullets, obstacles)
 ### 1. Hard-coded 3 for block size and spacing
 <img width="1255" height="403" alt="01-block-size" src="https://github.com/user-attachments/assets/4aecc372-b09c-41d7-ab83-79fbbf9c919e" />
 
+**What happened:** The number 3 was typed in three places: the brick size in pygame.Surface((3,3)), and the spacing in column * 3 and row * 3. Nothing crashed, but changing the brick size meant finding and changing every 3 by hand.
+
+**Cause:** I used a hard-coded number instead of a named constant. If one 3 was changed and the others weren't, the bricks would overlap or have gaps between them.
+
+**Fix:** Added BLOCK_SIZE = 3 at the top of Barriers.py and used it for both the brick size and the spacing. I also made Block take its x, y position so each brick is placed when it's created.
+
+**What I learned:*I learned that it was easier to make all of the barriers one 'entity'/value so they all moved in conjunction and improved organisation* 
+
 ### 2. Only one barrier, placed near the top-left
 <img width="1398" height="346" alt="02-single-barrier" src="https://github.com/user-attachments/assets/350993b9-9436-4aa5-aaa3-86e90e82a86a" />
 
+**What happened:** The original code only put one barrier in, at the top left of the screen.
 
-**What happened:*the original code only put one barrier in at the top left of the screen*
-**Cause:**
-**Fix:**
-**What I learned:**
+**Cause:** main.py called Obstacle(100, 100) once, so only one barrier was made. y = 100 is near the top because in pygame y counts downwards from the top of the screen.
+
+**Fix:** I used a loop to create NUM_BARRIERS = 4 barriers at barrier_y = SCREEN_HEIGHT - 150, with each x position worked out from an even gap calculated from the screen width.
+
+**What I learned:** Pygame uses a 2D pixel coordinate system so 0,0 is at the topleft corner of the screen, the Y axis increases downwards rather than up. 
+
 
 ### 3. `screen_height` is not defined
 <img width="1146" height="327" alt="03-name-error" src="https://github.com/user-attachments/assets/6b8dc97a-560d-4fde-b2f0-adced12d2240" />
 
+**What happened:** The game crashed with an error saying screen_height is not defined.
 
-**What happened:**
-**Cause:**
-**Fix:**
-**What I learned:**
+**Cause:** The code used a screen height variable that had never been created. Python names are also case-sensitive, so screen_height and SCREEN_HEIGHT count as different names.
+
+**Fix:** Defined SCREEN_WIDTH = 800 and SCREEN_HEIGHT = 600 at the top of Barriers.py, imported them into main.py, and used them in set_mode so the window and barriers use the same numbers.
 
 ### 4. TypeError: adding a number to a list (`gap + []`)
 <img width="1770" height="213" alt="04-type-error" src="https://github.com/user-attachments/assets/0ca42c4a-673d-47d2-b58d-241fe8756dd1" />
 
+**What happened:** The game crashed with a TypeError on the line obstacles = gap + [].
 
-**What happened:**
-**Cause:**
-**Fix:**
-**What I learned:**
+**Cause:** gap is a number and [] is an empty list. Python can't add a number and a list together.
+
+**Fix:** Changed the line to obstacles = [], which just creates an empty list ready to be filled.
 
 ### 5. Barrier list emptied straight after being filled
 <img width="1094" height="232" alt="05-list-wiped" src="https://github.com/user-attachments/assets/94f1f531-72bc-4e30-b49b-16c5315dad4e" />
 
+**What happened:** The game ran without crashing, but no barriers appeared on screen.
 
-**What happened:**
-**Cause:**
-**Fix:**
-**What I learned:**
+**Cause:** obstacles = []` was placed after the loop, so it replaced the list of barriers the loop had just built with a new empty list.
+
+**Fix:** Moved obstacles = [] to before the loop, so the list is created first and then filled.
 
 ### 6. Duplicate hard-coded barrier list
 <img width="1466" height="270" alt="06-duplicate-barriers" src="https://github.com/user-attachments/assets/5b24601e-767c-49e6-aa53-6d555d8d1a73" />
