@@ -19,7 +19,7 @@ My chosen requirement:
 | ID | Requirement | Status |
 | --- | --- | --- |
 | FR-B1 | The game shall display four barriers. | Done |
-| FR-B2 | The barriers shall be green. | Not done: currently yellow (243,216,63) |
+| FR-B2 | The barriers shall be green. | Done |
 | FR-B3 | The barriers shall be evenly spaced across the screen, near the bottom, above the player. | Done |
 | FR-B4 | A barrier shall diminish gradually, losing only the bricks a bullet touches, not the whole barrier at once. | Done |
 | FR-B5 | A barrier shall be damaged when hit by a bullet fired by the defender (player). | Done with test lasers; joining with the team's player bullets still to do |
