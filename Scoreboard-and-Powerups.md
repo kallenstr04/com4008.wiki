@@ -25,7 +25,7 @@ What the brief asks for
 | NFR-U2 | The scoreboard and power-up code shall be importable by tests without opening a game window. | COMPLETED |
 
 
-   ## DESIGN
+   ## Design
 
 
 
