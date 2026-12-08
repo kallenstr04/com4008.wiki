@@ -121,9 +121,6 @@ Screenshots of us testing the merged code:
 
 <img width="500" height="500" alt="image" src="https://github.com/user-attachments/assets/b040d99d-d687-4e46-8bba-f1ba8088a713" />
 
-
-*[Screenshots: barriers chipped from below and from above in manual testing.]*
-
 ## Use of AI
 
 I used AI to help me create the layout and comparison images for my wiki so I could organise it in a more readable way, also to help me further understand the code i was using to create the game.
