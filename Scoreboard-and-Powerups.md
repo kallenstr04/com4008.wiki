@@ -1,14 +1,14 @@
-SCOREBOARD AND POWERUP
-
+   ## Scoreboard and Powerup
+ 
 Branch: scoreboard
 My files: scoreboard.py, powerup.py, tests/test_scoreboard.py, tests/test_powerups.py
 
-1. What the brief asks for
+What the brief asks for
 
 <img width="354" height="179" alt="Screenshot 2026-12-03 at 23 07 31" src="https://github.com/user-attachments/assets/06f2190e-9d86-4fcb-bb8a-51c525541b87" />
 
 
-2. ## Requirements
+   ## Requirements
 
 | ID | Requirement | Status |
 |---|---|---|
@@ -25,7 +25,7 @@ My files: scoreboard.py, powerup.py, tests/test_scoreboard.py, tests/test_poweru
 | NFR-U2 | The scoreboard and power-up code shall be importable by tests without opening a game window. | COMPLETED |
 
 
-DESIGN
+   ## DESIGN
 
 
 
@@ -37,7 +37,7 @@ main() , powerupsGroup, clock , A small demo loop that spawns power-ups at rand
 </div><p dir="ltr"><strong>Design decisions:</strong></p><ul dir="ltr"><li><code dir="ltr">PowerUp</code><span class="Apple-converted-space"> </span>is a sprite so it works with pygame's Groups and collision functions.<span class="Apple-converted-space"> </span><code dir="ltr">spritecollide</code><span class="Apple-converted-space"> </span>can check if the player has caught one, and<span class="Apple-converted-space"> </span><code dir="ltr">.kill()</code><span class="Apple-converted-space"> </span>takes it out of every group. This is the same idea as<span class="Apple-converted-space"> </span><code dir="ltr">Bullet</code>.</li><li>The picture (dark box, gold border, green up arrow) is drawn in the code when the power-up is made, so there are no image files to load and nothing can go wrong with a missing file.</li><li><code dir="ltr">SIZE</code><span class="Apple-converted-space"> </span>and<span class="Apple-converted-space"> </span><code dir="ltr">SPEED</code><span class="Apple-converted-space"> </span>are class constants so they're easy to change in one place, and my tests can read them without making a power-up.</li><li>It falls at 240 pixels per second and<span class="Apple-converted-space"> </span><code dir="ltr">update()</code><span class="Apple-converted-space"> </span>uses<span class="Apple-converted-space"> </span><code dir="ltr">elapsed</code><span class="Apple-converted-space"> </span>(the time since the last frame). This means it falls at the same speed on any computer, which matches how Kon's aliens and my bullets move.</li><li>The exact height is kept in<span class="Apple-converted-space"> </span><code dir="ltr">self.y</code><span class="Apple-converted-space"> </span>as a decimal, and<span class="Apple-converted-space"> </span><code dir="ltr">rect.y</code><span class="Apple-converted-space"> </span>is just the rounded version. A rect can only hold whole numbers, so on a slower or faster frame rate the small movements would get lost if I used the rect on its own.</li><li><code dir="ltr">apply(player)</code><span class="Apple-converted-space"> </span>is given the player instead of looking for it. That way my tests can pass in any fake object with a<span class="Apple-converted-space"> </span><code dir="ltr">lives</code>attribute instead of needing a real<span class="Apple-converted-space"> </span><code dir="ltr">Player</code>. It calls<span class="Apple-converted-space"> </span><code dir="ltr">kill()</code><span class="Apple-converted-space"> </span>too, so the same power-up can't be collected twice.</li><li>The x position is random between 0 and<span class="Apple-converted-space"> </span><code dir="ltr">WIDTH - SIZE</code>, so the box always spawns fully on screen. In<span class="Apple-converted-space"> </span><code dir="ltr">main()</code><span class="Apple-converted-space"> </span>there's a 0.5% chance each frame, which works out at about one power-up every 3 seconds at 60 FPS.</li></ul><p dir="ltr"><strong>Things I need to check before we join the code together:</strong></p><ul dir="ltr"><li><code dir="ltr">apply()</code><span class="Apple-converted-space"> </span>uses<span class="Apple-converted-space"> </span><code dir="ltr">player.lives</code>, but my Player design doesn't have a<span class="Apple-converted-space"> </span><code dir="ltr">lives</code><span class="Apple-converted-space"> </span>attribute yet. I need to add it or the game will crash when a power-up is caught.</li><li>The spawn chance is per frame, so it changes with the frame rate, unlike the movement. I could use<span class="Apple-converted-space"> </span><code dir="ltr">random.random() &lt; 0.3 * elapsed</code><span class="Apple-converted-space"> </span>to keep it about the same.</li><li>The x position is random inside<span class="Apple-converted-space"> </span><code dir="ltr">__init__</code>, so my tests can't know where a power-up will appear. I could add an optional<span class="Apple-converted-space"> </span><code dir="ltr">x=None</code><span class="Apple-converted-space"> </span>so the tests can place it exactly.</li></ul></div></div></div></div><div><div><span style="display: contents;"></span></div></div></div><div></div></div><span style="display: contents;"></span></article></div><div></div></div><div style="caret-color: auto; color: inherit; font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"></div>
 
 
-3. How my code works
+   ## How my code works
 
 Scoreboard class (scoreboard.py)
 
@@ -53,7 +53,7 @@ update moves it down at 240 px/s x time (same speed at any fps) and calls self.k
 self.y is a float so small moves don't get lost in int rects.
 apply(player) adds 1 life and removes it so it can't be used twice.
 
-4. Development log (problems I had)
+Development log (problems I had)
 
 Committed to main by accident, then moved it to my branch.
 Test file was 0 bytes so pytest ran nothing. Checked with wc -c, saw VS Code hadn't saved it, saved it and checked again.
@@ -62,7 +62,7 @@ Some fixes were only on my laptop and not pushed yet, so I committed and pushed 
 Negative points test failed first (score went 30 to 20), which was a real bug since aliens shouldn't lose points. Added if points > 0 and it passed.
 Accidentally committed main.py, workspace file and 2 empty test files. Caught it before pushing, did git reset and recommitted one file at a time.
 
-5. Tests
+    ## Tests
 
 
  ID | Test | Requirement | Type | Expected | Result
@@ -135,13 +135,13 @@ This is where we merged the codes together and tested to see if it is fully func
 
 
 
-6. How my part fits with the team's code
+   ## How my part fits with the team's code
 
 When an alien gets shot, we just call scoreboard.alien_shot(invader.points) since Konstantin's alien class already has .points.
 
 When you hit a power-up, pygame.sprite.spritecollide(player, powerups, True) catches it and apply(player) adds a life, just needs Adrian's Player class to have .lives.
 
-7. Use of Ai 
+   ## Use of Ai 
 
 Use of Claude
 
@@ -157,7 +157,7 @@ It gave me ideas for how to lay out the code and some example code, but I typed 
 I made all of my commits myself, one small step at a time, and I understand every line of my code. For example, alien_shot ignores points that are zero or less, so a bad value can't lower the score, and apply adds 1 to player.lives and then removes the power-up.
 
 
-8. Links for websites I used to assist me with the python coding 
+    ## Links for websites I used to assist me with the python coding 
 
 Official Python Tutorial — Classes
 https://docs.python.org/3/tutorial/classes.html
