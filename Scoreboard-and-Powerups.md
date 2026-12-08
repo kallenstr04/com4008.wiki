@@ -8,7 +8,7 @@ My files: scoreboard.py, powerup.py, tests/test_scoreboard.py, tests/test_poweru
 <img width="354" height="179" alt="Screenshot 2026-12-03 at 23 07 31" src="https://github.com/user-attachments/assets/06f2190e-9d86-4fcb-bb8a-51c525541b87" />
 
 
-2.Requirements
+2. ## Requirements
 
 | ID | Requirement | Status |
 |---|---|---|
